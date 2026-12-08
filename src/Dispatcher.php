@@ -68,11 +68,9 @@ class Dispatcher implements DispatcherContract {
 
     /**
      * Create a new event dispatcher instance.
-     *
-     * @param \Hybrid\Contracts\Container\Container|null $container
      */
     public function __construct( ?ContainerContract $container = null ) {
-        $this->container = $container ?: new Container;
+        $this->container = $container ?: new Container();
     }
 
     /**
@@ -80,7 +78,6 @@ class Dispatcher implements DispatcherContract {
      *
      * @param \Closure|string|array      $events
      * @param \Closure|string|array|null $listener
-     *
      * @return void
      */
     public function listen( $events, $listener = null ) {
@@ -105,7 +102,6 @@ class Dispatcher implements DispatcherContract {
      *
      * @param string          $event
      * @param \Closure|string $listener
-     *
      * @return void
      */
     protected function setupWildcardListen( $event, $listener ) {
@@ -118,7 +114,6 @@ class Dispatcher implements DispatcherContract {
      * Determine if a given event has listeners.
      *
      * @param string $eventName
-     *
      * @return bool
      */
     public function hasListeners( $eventName ) {
@@ -131,17 +126,10 @@ class Dispatcher implements DispatcherContract {
      * Determine if the given event has any wildcard listeners.
      *
      * @param string $eventName
-     *
      * @return bool
      */
     public function hasWildcardListeners( $eventName ) {
-        foreach ( $this->wildcards as $key => $listeners ) {
-            if ( Str::is( $key, $eventName ) ) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any( $this->wildcards, static fn( $listeners, $key ) => Str::is( $key, $eventName ) );
     }
 
     /**
@@ -149,7 +137,6 @@ class Dispatcher implements DispatcherContract {
      *
      * @param string       $event
      * @param object|array $payload
-     *
      * @return void
      */
     public function push( $event, $payload = [] ) {
@@ -162,7 +149,6 @@ class Dispatcher implements DispatcherContract {
      * Flush a set of pushed events.
      *
      * @param string $event
-     *
      * @return void
      */
     public function flush( $event ) {
@@ -173,7 +159,6 @@ class Dispatcher implements DispatcherContract {
      * Register an event subscriber with the dispatcher.
      *
      * @param object|string $subscriber
-     *
      * @return void
      */
     public function subscribe( $subscriber ) {
@@ -200,7 +185,6 @@ class Dispatcher implements DispatcherContract {
      * Resolve the subscriber instance.
      *
      * @param object|string $subscriber
-     *
      * @return ($subscriber is object ? object : mixed)
      */
     protected function resolveSubscriber( $subscriber ) {
@@ -216,7 +200,6 @@ class Dispatcher implements DispatcherContract {
      *
      * @param string|object $event
      * @param mixed         $payload
-     *
      * @return array|null
      */
     public function until( $event, $payload = [] ) {
@@ -229,7 +212,6 @@ class Dispatcher implements DispatcherContract {
      * @param string|object $event
      * @param mixed         $payload
      * @param bool          $halt
-     *
      * @return array|null
      */
     public function dispatch( $event, $payload = [], $halt = false ) {
@@ -256,7 +238,6 @@ class Dispatcher implements DispatcherContract {
      * @param string|object $event
      * @param mixed         $payload
      * @param bool          $halt
-     *
      * @return array|null
      */
     protected function invokeListeners( $event, $payload, $halt = false ) {
@@ -290,7 +271,6 @@ class Dispatcher implements DispatcherContract {
      *
      * @param mixed $event
      * @param mixed $payload
-     *
      * @return array{string, array}
      */
     protected function parseEventAndPayload( $event, $payload ) {
@@ -305,7 +285,6 @@ class Dispatcher implements DispatcherContract {
      * Get all of the listeners for a given event name.
      *
      * @param string $eventName
-     *
      * @return array
      */
     public function getListeners( $eventName ) {
@@ -323,7 +302,6 @@ class Dispatcher implements DispatcherContract {
      * Get the wildcard listeners for the event.
      *
      * @param string $eventName
-     *
      * @return array
      */
     protected function getWildcardListeners( $eventName ) {
@@ -344,8 +322,6 @@ class Dispatcher implements DispatcherContract {
      * Add the listeners for the event's interfaces to the given array.
      *
      * @param string $eventName
-     * @param array  $listeners
-     *
      * @return array
      */
     protected function addInterfaceListeners( $eventName, array $listeners = [] ) {
@@ -363,9 +339,7 @@ class Dispatcher implements DispatcherContract {
     /**
      * Prepare the listeners for a given event.
      *
-     * @param string $eventName
-     *
-     * @return \Closure[]
+     * @return array<\Closure>
      */
     protected function prepareListeners( string $eventName ) {
         $listeners = [];
@@ -382,7 +356,6 @@ class Dispatcher implements DispatcherContract {
      *
      * @param \Closure|string|array $listener
      * @param bool                  $wildcard
-     *
      * @return \Closure
      */
     public function makeListener( $listener, $wildcard = false ) {
@@ -394,7 +367,7 @@ class Dispatcher implements DispatcherContract {
             return $this->createClassListener( $listener, $wildcard );
         }
 
-        return function ( $event, $payload ) use ( $listener, $wildcard ) {
+        return static function ( $event, $payload ) use ( $listener, $wildcard ) {
             if ( $wildcard ) {
                 return $listener( $event, $payload );
             }
@@ -408,7 +381,6 @@ class Dispatcher implements DispatcherContract {
      *
      * @param string $listener
      * @param bool   $wildcard
-     *
      * @return \Closure
      */
     public function createClassListener( $listener, $wildcard = false ) {
@@ -427,7 +399,6 @@ class Dispatcher implements DispatcherContract {
      * Create the class based event callable.
      *
      * @param array|string $listener
-     *
      * @return callable
      */
     protected function createClassCallable( $listener ) {
@@ -448,7 +419,6 @@ class Dispatcher implements DispatcherContract {
      * Parse the class listener into class and method.
      *
      * @param string $listener
-     *
      * @return array{class-string, string}
      */
     protected function parseClassCallable( $listener ) {
@@ -459,7 +429,6 @@ class Dispatcher implements DispatcherContract {
      * Remove a set of listeners from the dispatcher.
      *
      * @param string $event
-     *
      * @return void
      */
     public function forget( $event ) {
@@ -492,12 +461,11 @@ class Dispatcher implements DispatcherContract {
     /**
      * Execute the given callback while deferring events, then dispatch all deferred events.
      *
-     * @template TResult
-     *
      * @param callable(): TResult $callback
-     * @param string[]|null       $events
-     *
+     * @param array<string>|null  $events
      * @return TResult
+     *
+     * @template TResult
      */
     public function defer( callable $callback, ?array $events = null ) {
         $wasDeferring           = $this->deferringEvents;
@@ -528,8 +496,6 @@ class Dispatcher implements DispatcherContract {
     /**
      * Determine if the given event should be deferred.
      *
-     * @param string $event
-     *
      * @return bool
      */
     protected function shouldDeferEvent( string $event ) {
@@ -539,9 +505,10 @@ class Dispatcher implements DispatcherContract {
     /**
      * Gets the raw, unprepared listeners.
      *
-     * @return array
+     * @return array<string, callable|array|class-string|null>
      */
     public function getRawListeners() {
         return $this->listeners;
     }
+
 }
