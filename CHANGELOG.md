@@ -45,10 +45,27 @@ You can see the changes made via the [commit log](https://github.com/themehybrid
   class SendReceipt {
   ```
 
+- **`ShouldDispatchAfterCommit` and `ShouldHandleEventsAfterCommit` move to `Hybrid\Events\Contracts`.**
+  - **You'll notice:** `Interface "Hybrid\Contracts\Events\ShouldDispatchAfterCommit" not found` once `hybrid-contracts` 3.0 is installed. The old names were in `hybrid-contracts` 2.x. 3.0 drops them with no alias. `Hybrid\Contracts\Events\Dispatcher` does not move.
+  - **Fix:** change the import from `Hybrid\Contracts\Events\{name}` to `Hybrid\Events\Contracts\{name}`. The interface bodies are unchanged.
+  - **Why:** `hybrid-contracts` now holds only the contracts Hybrid Core needs to boot. A package's own contracts ship with it.
+
+  Before:
+
+  ```php
+  use Hybrid\Contracts\Events\ShouldDispatchAfterCommit;
+  ```
+
+  After:
+
+  ```php
+  use Hybrid\Events\Contracts\ShouldDispatchAfterCommit;
+  ```
+
 ### Added
 
 - Queued listeners. A listener that implements `Hybrid\Queue\Contracts\ShouldQueue` is pushed onto the queue (needs themehybrid/hybrid-queue). New classes: `CallQueuedListener`, `QueuedClosure` and `InvokeQueuedClosure`, and the `queueable()` helper.
-- Listeners that implement `Hybrid\Contracts\Events\ShouldHandleEventsAfterCommit`, and events that implement `ShouldDispatchAfterCommit`, wait for the open database transaction to commit. `EventServiceProvider` passes the `db.transactions` binding to the dispatcher when the app has one.
+- Listeners that implement `Hybrid\Events\Contracts\ShouldHandleEventsAfterCommit`, and events that implement `ShouldDispatchAfterCommit`, wait for the open database transaction to commit. `EventServiceProvider` passes the `db.transactions` binding to the dispatcher when the app has one.
 - Events that implement `Hybrid\Broadcasting\Contracts\ShouldBroadcast` are passed to the broadcast factory once themehybrid/hybrid-broadcasting is installed.
 - `Dispatchable::broadcast( ...$arguments )` creates the event with `new static( ...$arguments )` and passes it to `Hybrid\Broadcasting\broadcast()`. It needs themehybrid/hybrid-broadcasting. Without that package the call fails with an undefined-function error.
 - Event listener discovery. `Hybrid\Events\Discovery\DiscoverEvents` and `Hybrid\Events\Discovery\EventServiceProvider` scan folders for listeners and cache the result in the events cache file. A listener opts out by implementing `Hybrid\Events\Contracts\ShouldBeDiscovered` with a static `shouldBeDiscovered(): bool`. Discovery is off until the app calls `withEvents()` on Hybrid Core's `ApplicationBuilder`, and it needs symfony/finder.

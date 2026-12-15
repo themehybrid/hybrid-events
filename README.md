@@ -120,8 +120,8 @@ Event::listen( queueable( function ( OrderPlaced $event ) {
 
 ## After a database transaction commits
 
-* A listener that implements `Hybrid\Contracts\Events\ShouldHandleEventsAfterCommit` waits for the open database transaction to commit.
-* An event that implements `Hybrid\Contracts\Events\ShouldDispatchAfterCommit` is dispatched after the commit.
+* A listener that implements `Hybrid\Events\Contracts\ShouldHandleEventsAfterCommit` waits for the open database transaction to commit.
+* An event that implements `Hybrid\Events\Contracts\ShouldDispatchAfterCommit` is dispatched after the commit.
 * A queued listener that implements `Hybrid\Queue\Contracts\ShouldQueueAfterCommit` is queued after the commit.
 
 This needs a `db.transactions` binding, which hybrid-database provides. Without one, the events dispatch at once.
