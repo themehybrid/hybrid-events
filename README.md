@@ -116,6 +116,8 @@ This needs a `db.transactions` binding, which hybrid-database provides. Without 
 
 When an event implements `Hybrid\Broadcasting\Contracts\ShouldBroadcast`, the dispatcher passes it to the broadcast factory. This works once `themehybrid/hybrid-broadcasting` is installed.
 
+An event that uses `Dispatchable` can also call `OrderPlaced::broadcast( $order )`, which broadcasts a new instance without dispatching it.
+
 ## Testing
 
 This package has no `Event::fake()`. Laravel's `EventFake` is not ported. To test a listener, call it directly or register a closure listener and record the events it receives.

@@ -50,6 +50,7 @@ You can see the changes made via the [commit log](https://github.com/themehybrid
 - Queued listeners. A listener that implements `Hybrid\Queue\Contracts\ShouldQueue` is pushed onto the queue (needs themehybrid/hybrid-queue). New classes: `CallQueuedListener`, `QueuedClosure` and `InvokeQueuedClosure`, and the `queueable()` helper.
 - Listeners that implement `Hybrid\Contracts\Events\ShouldHandleEventsAfterCommit`, and events that implement `ShouldDispatchAfterCommit`, wait for the open database transaction to commit. `EventServiceProvider` passes the `db.transactions` binding to the dispatcher when the app has one.
 - Events that implement `Hybrid\Broadcasting\Contracts\ShouldBroadcast` are passed to the broadcast factory once themehybrid/hybrid-broadcasting is installed.
+- `Dispatchable::broadcast( ...$arguments )` creates the event with `new static( ...$arguments )` and passes it to `Hybrid\Broadcasting\broadcast()`. It needs themehybrid/hybrid-broadcasting. Without that package the call fails with an undefined-function error.
 
 ### Changed
 

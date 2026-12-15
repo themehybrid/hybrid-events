@@ -2,6 +2,7 @@
 
 namespace Hybrid\Events\Core;
 
+use function Hybrid\Broadcasting\broadcast;
 use function Hybrid\Events\event;
 
 trait Dispatchable {
@@ -42,5 +43,18 @@ trait Dispatchable {
         if ( ! $boolean ) {
             return event( new static( ...$arguments ) );
         }
+    }
+
+    /**
+     * Broadcast the event with the given arguments.
+     *
+     * Needs themehybrid/hybrid-broadcasting, which defines broadcast().
+     *
+     * @param mixed ...$arguments
+     *
+     * @return \Hybrid\Broadcasting\PendingBroadcast
+     */
+    public static function broadcast( ...$arguments ) {
+        return broadcast( new static( ...$arguments ) );
     }
 }
