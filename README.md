@@ -75,6 +75,20 @@ OrderPlaced::dispatch( $order );
 
 The trait also has `dispatchIf()` and `dispatchUnless()`.
 
+## Discover listeners
+
+Discovery finds listener classes in a folder and registers them for you. It is off by default. Turn it on with `withEvents()` on Hybrid Core's `ApplicationBuilder`. It needs `symfony/finder`.
+
+```php
+->withEvents();                  // the app folder's Listeners
+->withEvents( [ $folder ] );     // your own folder
+->withEvents( false );           // off
+```
+
+To change the folders from code, call `EventServiceProvider::setEventDiscoveryPaths()`, `addEventDiscoveryPaths()` or `disableEventDiscovery()`. A subclass can override `shouldDiscoverEvents()` and `discoverEventsWithin()`. The result is cached per provider class in the events cache file.
+
+To keep a listener out, implement `Hybrid\Events\Contracts\ShouldBeDiscovered` and return `false` from the static `shouldBeDiscovered()`.
+
 ## Queued listeners
 
 A listener that implements `Hybrid\Queue\Contracts\ShouldQueue` is pushed onto the queue and runs later. Install `themehybrid/hybrid-queue` and set up a queue connection first.

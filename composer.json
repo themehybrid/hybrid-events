@@ -25,7 +25,8 @@
         "themehybrid/hybrid-tools": "^3.0"
     },
     "suggest": {
-        "themehybrid/hybrid-broadcasting": "Required to use Dispatchable::broadcast()."
+        "themehybrid/hybrid-broadcasting": "Required to use Dispatchable::broadcast().",
+        "symfony/finder": "Required to discover event listeners (^7.4 || ^8.0)."
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

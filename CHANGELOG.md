@@ -51,6 +51,7 @@ You can see the changes made via the [commit log](https://github.com/themehybrid
 - Listeners that implement `Hybrid\Contracts\Events\ShouldHandleEventsAfterCommit`, and events that implement `ShouldDispatchAfterCommit`, wait for the open database transaction to commit. `EventServiceProvider` passes the `db.transactions` binding to the dispatcher when the app has one.
 - Events that implement `Hybrid\Broadcasting\Contracts\ShouldBroadcast` are passed to the broadcast factory once themehybrid/hybrid-broadcasting is installed.
 - `Dispatchable::broadcast( ...$arguments )` creates the event with `new static( ...$arguments )` and passes it to `Hybrid\Broadcasting\broadcast()`. It needs themehybrid/hybrid-broadcasting. Without that package the call fails with an undefined-function error.
+- Event listener discovery. `Hybrid\Events\Discovery\DiscoverEvents` and `Hybrid\Events\Discovery\EventServiceProvider` scan folders for listeners and cache the result in the events cache file. A listener opts out by implementing `Hybrid\Events\Contracts\ShouldBeDiscovered` with a static `shouldBeDiscovered(): bool`. Discovery is off until the app calls `withEvents()` on Hybrid Core's `ApplicationBuilder`, and it needs symfony/finder.
 
 ### Changed
 
