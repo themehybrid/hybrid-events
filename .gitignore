@@ -1,3 +1,7 @@
 composer.lock
 /vendor
 /.idea
+qa/vendor
+qa/.pest
+qa/.phpunit.cache
+qa/composer.local.*

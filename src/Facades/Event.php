@@ -28,9 +28,6 @@ use Hybrid\Core\Facades\Facade;
  * @method static void mixin(object $mixin, bool $replace = true)
  * @method static bool hasMacro(string $name)
  * @method static void flushMacros()
- * @method static \Hybrid\Tools\Collection dispatched(string $event, callable|null $callback = null)
- * @method static bool hasDispatched(string $event)
- * @method static array dispatchedEvents()
  */
 class Event extends Facade {
     /**

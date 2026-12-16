@@ -18,3 +18,14 @@ if ( ! function_exists( __NAMESPACE__ . '\\event' ) ) {
         return app( 'events' )->dispatch( ...$args );
     }
 }
+
+if ( ! function_exists( __NAMESPACE__ . '\queueable' ) ) {
+    /**
+     * Create a new queued Closure event listener.
+     *
+     * @param \Closure $closure
+     */
+    function queueable( \Closure $closure ): QueuedClosure {
+        return new QueuedClosure( $closure );
+    }
+}
